@@ -19,7 +19,7 @@ export const validateRequest =
           ? { field, message: issue.message }
           : { message: issue.message };
       });
-      return next(new AppError(400, "Validation Error", errors));
+      return next(new AppError(400, "validation failure", errors));
     }
 
     const data = parsed.data as { body?: any; query?: any; params?: any };

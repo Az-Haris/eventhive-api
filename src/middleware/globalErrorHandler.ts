@@ -39,7 +39,7 @@ export const globalErrorHandler = (
   } else if (err?.code === "23502") {
     // not_null_violation
     statusCode = 400;
-    message = "Validation Error";
+    message = "validation failure";
     errors = err.column
       ? [{ field: err.column, message: `${err.column} is required` }]
       : [];

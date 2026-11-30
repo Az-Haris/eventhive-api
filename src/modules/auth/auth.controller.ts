@@ -8,7 +8,7 @@ const signupUser = async (req: Request, res: Response) => {
   sendResponse(res, {
     statusCode: 201,
     success: true,
-    message: "User signed up successfully",
+    message: "User registered successfully",
     data: result.rows[0],
   });
 };

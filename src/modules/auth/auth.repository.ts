@@ -1,6 +1,15 @@
 import { pool } from "../../config/db";
 import type { IUser } from "./auth.interface";
 
+const findUserByEmail = async (email: string) => {
+  const result = await pool.query(
+    `
+    SELECT id FROM users WHERE email = $1 LIMIT 1`,
+    [email],
+  );
+  return result.rows[0] ?? null;
+};
+
 const signupUser = async (payload: IUser) => {
   const { name, email, password, role } = payload;
 
@@ -16,4 +25,5 @@ const signupUser = async (payload: IUser) => {
 
 export const authRepository = {
   signupUser,
+  findUserByEmail,
 };
