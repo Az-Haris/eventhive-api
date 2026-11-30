@@ -1,7 +1,12 @@
 import express, { type Application } from "express";
 import sendResponse from "./utils/sendResponse";
+import { authRoute } from "./modules/auth/auth.route";
+import { notFound } from "./middleware/notFound";
+import { globalErrorHandler } from "./middleware/globalErrorHandler";
 
 const app: Application = express();
+
+app.use(express.json());
 
 app.get("/", (req, res) => {
   sendResponse(res, {
@@ -11,5 +16,10 @@ app.get("/", (req, res) => {
     data: {},
   });
 });
+
+app.use("/api/v1/auth", authRoute);
+
+app.use(notFound);
+app.use(globalErrorHandler);
 
 export default app;

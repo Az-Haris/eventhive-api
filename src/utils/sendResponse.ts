@@ -1,27 +1,26 @@
+// utils/sendResponse.ts
 import type { Response } from "express";
-
-type TError = {
-  field?: string;
-  message: string;
-};
+import type { TErrorItem } from "./AppError";
 
 type TResponse<T> = {
   statusCode: number;
   success: boolean;
   message: string;
-  data?: T;
-  errors?: TError[];
+  data?: T | undefined;
+  errors?: TErrorItem[] | undefined;
 };
 
-const sendResponse = <T>(res: Response, data: TResponse<T>) => {
-  const responseBody = {
-    success: data.success,
-    message: data.message,
-    ...(data.success
-      ? { data: data.data || {} }
-      : { errors: data.errors || [] }),
+const sendResponse = <T>(res: Response, payload: TResponse<T>) => {
+  const body = {
+    success: payload.success,
+    message: payload.message,
+    ...(payload.success
+      ? { data: payload.data ?? {} }
+      : payload.errors?.length
+        ? { errors: payload.errors }
+        : {}),
   };
-  res.status(data.statusCode).json(responseBody);
+  res.status(payload.statusCode).json(body);
 };
 
 export default sendResponse;
