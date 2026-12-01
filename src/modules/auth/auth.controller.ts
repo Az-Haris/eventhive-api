@@ -9,10 +9,22 @@ const signupUser = async (req: Request, res: Response) => {
     statusCode: 201,
     success: true,
     message: "User registered successfully",
-    data: result.rows[0],
+    data: result,
+  });
+};
+
+const loginUser = async (req: Request, res: Response) => {
+  const result = await authService.loginUser(req.body);
+
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: "Login successful",
+    data: result,
   });
 };
 
 export const authController = {
   signupUser,
+  loginUser,
 };

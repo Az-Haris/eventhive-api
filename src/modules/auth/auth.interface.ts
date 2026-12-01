@@ -4,3 +4,8 @@ export interface IUser {
   password: string;
   role: "attendee" | "organizer";
 }
+
+export interface ILogin {
+  email: string;
+  password: string;
+}

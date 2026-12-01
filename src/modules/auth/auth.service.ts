@@ -1,7 +1,10 @@
+import config from "../../config/env";
 import { AppError } from "../../utils/AppError";
-import type { IUser } from "./auth.interface";
+import type { ILogin, IUser } from "./auth.interface";
 import { authRepository } from "./auth.repository";
 import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
+import type { SignOptions } from "jsonwebtoken";
 
 const signupUser = async (payload: IUser) => {
   const existingUser = await authRepository.findUserByEmail(payload.email);
@@ -23,6 +26,39 @@ const signupUser = async (payload: IUser) => {
   return result;
 };
 
+const loginUser = async (payload: ILogin) => {
+  const result = await authRepository.loginUser(payload);
+  const user = result.rows[0];
+
+  if (!user) {
+    throw new AppError(404, "invalid email or password");
+  }
+
+  const matchPassword = await bcrypt.compare(payload.password, user.password);
+
+  if (!matchPassword) {
+    throw new AppError(401, "invalid email or password");
+  }
+
+  const jwtPayload = {
+    id: user.id,
+    role: user.role,
+  };
+
+  const accessToken = jwt.sign(
+    jwtPayload,
+    config.jwt_secret as string,
+    {
+      expiresIn: config.jwt_expires_in as SignOptions["expiresIn"],
+    } as SignOptions,
+  );
+
+  const { password, created_at, updated_at, ...userData } = user;
+
+  return { user: userData, token: accessToken };
+};
+
 export const authService = {
   signupUser,
+  loginUser,
 };
