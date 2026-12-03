@@ -23,7 +23,7 @@ const signupUser = async (payload: IUser) => {
   });
 
   delete result.rows[0].password;
-  return result;
+  return result.rows[0];
 };
 
 const loginUser = async (payload: ILogin) => {

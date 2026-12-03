@@ -3,6 +3,7 @@ import sendResponse from "./utils/sendResponse";
 import { authRoute } from "./modules/auth/auth.route";
 import { notFound } from "./middleware/notFound";
 import { globalErrorHandler } from "./middleware/globalErrorHandler";
+import { eventRoute } from "./modules/event/event.route";
 
 const app: Application = express();
 
@@ -18,6 +19,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/v1/auth", authRoute);
+app.use("/api/v1/events", eventRoute);
 
 app.use(notFound);
 app.use(globalErrorHandler);
