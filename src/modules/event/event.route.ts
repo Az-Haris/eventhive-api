@@ -7,4 +7,6 @@ const router = Router();
 
 router.post("/", auth(USER_ROLE.ORGANIZER), eventController.createEvent);
 
+router.get("/", eventController.getAllEvents);
+
 export const eventRoute = router;

@@ -33,6 +33,22 @@ const createEvent = async (payload: IEvent, organizerId: string) => {
   return result.rows[0];
 };
 
+const getAllEvents = async (searchTerm?: string) => {
+  const term = searchTerm?.trim() || null;
+
+  const result = await pool.query(
+    `SELECT * FROM events
+    WHERE $1::text IS NULL
+    OR title ILIKE '%' || $1 || '%'
+    OR description ILIKE '%' || $1 || '%'
+    ORDER BY created_at DESC`,
+    [term],
+  );
+
+  return result.rows;
+};
+
 export const eventRepository = {
   createEvent,
+  getAllEvents,
 };
