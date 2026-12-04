@@ -26,7 +26,28 @@ const getAllEvents = async (req: Request, res: Response) => {
   });
 };
 
+const getEventById = async (req: Request, res: Response) => {
+  const eventId = Number(req.params.id);
+
+  if (!Number.isInteger(eventId) || eventId <= 0) {
+    return sendResponse(res, {
+      statusCode: 400,
+      success: false,
+      message: "invalid id",
+    });
+  }
+
+  const result = await eventService.getEventById(eventId);
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: "Event retrieved successfully",
+    data: result,
+  });
+};
+
 export const eventController = {
   createEvent,
   getAllEvents,
+  getEventById,
 };

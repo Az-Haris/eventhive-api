@@ -48,7 +48,24 @@ const getAllEvents = async (searchTerm?: string) => {
   return result.rows;
 };
 
+const getEventById = async (eventId: number) => {
+  const result = await pool.query("SELECT * FROM events WHERE id = $1", [
+    eventId,
+  ]);
+  return result;
+};
+
+const getOrganizerById = async (organizerId: number) => {
+  const result = await pool.query(
+    "SELECT id, name, email FROM users WHERE id = $1",
+    [organizerId],
+  );
+  return result.rows[0];
+};
+
 export const eventRepository = {
   createEvent,
   getAllEvents,
+  getEventById,
+  getOrganizerById,
 };
