@@ -106,10 +106,18 @@ const updateEvent = async (eventId: number, payload: Partial<IEvent>) => {
   return result.rows[0];
 };
 
+const deleteEvent = async (eventId: number) => {
+  const result = await pool.query("DELETE FROM events WHERE id = $1", [
+    eventId,
+  ]);
+  return result;
+};
+
 export const eventRepository = {
   createEvent,
   getAllEvents,
   getEventById,
   getOrganizerById,
   updateEvent,
+  deleteEvent,
 };

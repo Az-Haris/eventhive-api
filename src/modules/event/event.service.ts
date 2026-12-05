@@ -57,9 +57,28 @@ const updateEvent = async (
   return result;
 };
 
+const deleteEvent = async (eventId: number, organizerId: string) => {
+  const eventResult = await eventRepository.getEventById(eventId);
+
+  if (eventResult.rowCount === 0) {
+    throw new AppError(404, "event not found");
+  }
+
+  if (eventResult.rows[0].organizer_id !== organizerId) {
+    throw new AppError(403, "not the owner");
+  }
+
+  const result = await eventRepository.deleteEvent(eventId);
+
+  if (result.rowCount === 0) {
+    throw new AppError(500, "failed to delete event");
+  }
+};
+
 export const eventService = {
   createEvent,
   getAllEvents,
   getEventById,
   updateEvent,
+  deleteEvent,
 };
