@@ -35,8 +35,31 @@ const getEventById = async (eventId: number) => {
   return { ...eventResult.rows[0], organizer: organizerResult };
 };
 
+const updateEvent = async (
+  eventId: number,
+  organizerId: string,
+  payload: Partial<IEvent>,
+) => {
+  const eventResult = await eventRepository.getEventById(eventId);
+
+  if (eventResult.rowCount === 0) {
+    throw new AppError(404, "event not found");
+  }
+
+  if (eventResult.rows[0].organizer_id !== organizerId) {
+    throw new AppError(403, "not the owner");
+  }
+
+  const updatedEvent = { ...eventResult.rows[0], ...payload };
+
+  const result = await eventRepository.updateEvent(eventId, updatedEvent);
+
+  return result;
+};
+
 export const eventService = {
   createEvent,
   getAllEvents,
   getEventById,
+  updateEvent,
 };

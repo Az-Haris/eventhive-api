@@ -63,9 +63,53 @@ const getOrganizerById = async (organizerId: number) => {
   return result.rows[0];
 };
 
+const updateEvent = async (eventId: number, payload: Partial<IEvent>) => {
+  const {
+    title,
+    description,
+    category,
+    date,
+    location,
+    total_seats,
+    available_seats,
+    price,
+  } = payload;
+
+  const result = await pool.query(
+    `
+      UPDATE events
+      SET title = COALESCE($1, title),
+          description = COALESCE($2, description),
+          category = COALESCE($3, category),
+          date = COALESCE($4, date),
+          location = COALESCE($5, location),
+          total_seats = COALESCE($6, total_seats),
+          available_seats = COALESCE($7, available_seats),
+          price = COALESCE($8, price),
+          updated_at = NOW()
+      WHERE id = $9
+      RETURNING *;
+    `,
+    [
+      title ?? null,
+      description ?? null,
+      category ?? null,
+      date ?? null,
+      location ?? null,
+      total_seats ?? null,
+      available_seats ?? null,
+      price ?? null,
+      eventId,
+    ],
+  );
+
+  return result.rows[0];
+};
+
 export const eventRepository = {
   createEvent,
   getAllEvents,
   getEventById,
   getOrganizerById,
+  updateEvent,
 };

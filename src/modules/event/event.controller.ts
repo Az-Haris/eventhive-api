@@ -1,6 +1,8 @@
 import type { Request, Response } from "express";
 import { eventService } from "./event.service";
 import sendResponse from "../../utils/sendResponse";
+import { AppError } from "../../utils/AppError";
+import type { UpdateEventInput } from "./event.validation";
 
 const createEvent = async (req: Request, res: Response) => {
   const result = await eventService.createEvent(req.body, req.user?.id);
@@ -30,11 +32,7 @@ const getEventById = async (req: Request, res: Response) => {
   const eventId = Number(req.params.id);
 
   if (!Number.isInteger(eventId) || eventId <= 0) {
-    return sendResponse(res, {
-      statusCode: 400,
-      success: false,
-      message: "invalid id",
-    });
+    throw new AppError(400, "invalid id");
   }
 
   const result = await eventService.getEventById(eventId);
@@ -46,8 +44,30 @@ const getEventById = async (req: Request, res: Response) => {
   });
 };
 
+const updateEvent = async (req: Request, res: Response) => {
+  const eventId = Number(req.params.id);
+
+  if (!Number.isInteger(eventId) || eventId <= 0) {
+    throw new AppError(400, "invalid id");
+  }
+
+  const result = await eventService.updateEvent(
+    eventId,
+    req.user!.id,
+    req.body,
+  );
+
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: "Event updated successfully",
+    data: result,
+  });
+};
+
 export const eventController = {
   createEvent,
   getAllEvents,
   getEventById,
+  updateEvent,
 };
