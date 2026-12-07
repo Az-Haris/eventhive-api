@@ -35,4 +35,28 @@ const createBooking = async (
   return { bookingResult, updateEventResult };
 };
 
-export const bookingsRepository = { createBooking, getEventById };
+const getBookingsByUserId = async (userId: number) => {
+  const result = await pool.query(
+    `
+        SELECT * FROM bookings WHERE attendee_id = $1 ORDER BY created_at DESC
+    `,
+    [userId],
+  );
+
+  return result;
+};
+
+const getEventsByIds = async (eventIds: number[]) => {
+  const result = await pool.query(
+    "SELECT * FROM events WHERE id = ANY($1::int[])",
+    [eventIds],
+  );
+  return result;
+};
+
+export const bookingsRepository = {
+  createBooking,
+  getEventById,
+  getBookingsByUserId,
+  getEventsByIds,
+};

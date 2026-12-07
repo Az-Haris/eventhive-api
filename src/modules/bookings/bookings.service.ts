@@ -44,4 +44,37 @@ const createBooking = async (bookingData: IBooking, userId: number) => {
   return bookingResult.bookingResult.rows[0];
 };
 
-export const bookingsService = { createBooking };
+const getBookings = async (userId: number) => {
+  const bookingsResult = await bookingsRepository.getBookingsByUserId(userId);
+  const bookings = bookingsResult.rows;
+
+  if (bookings.length === 0) return [];
+
+  const eventIds = [...new Set(bookings.map((b) => b.event_id))];
+
+  const eventsResult = await bookingsRepository.getEventsByIds(eventIds);
+
+  const eventMap = new Map(eventsResult.rows.map((e) => [e.id, e]));
+
+  return bookings.map((b) => {
+    const event = eventMap.get(b.event_id);
+
+    return {
+      id: b.id,
+      event: event
+        ? {
+            id: event.id,
+            title: event.title,
+            date: event.date,
+            location: event.location,
+          }
+        : null,
+      tickets_booked: b.tickets_booked,
+      total_price: b.total_price,
+      status: b.status,
+      created_at: b.created_at,
+    };
+  });
+};
+
+export const bookingsService = { createBooking, getBookings };
