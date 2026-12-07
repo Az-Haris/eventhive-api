@@ -77,4 +77,39 @@ const getBookings = async (userId: number) => {
   });
 };
 
-export const bookingsService = { createBooking, getBookings };
+const cancelBooking = async (bookingId: number, userId: number) => {
+  const bookingsResult = await bookingsRepository.getBookingsByUserId(userId);
+  const booking = bookingsResult.rows.find((b) => b.id === bookingId);
+
+  if (!booking) {
+    throw new AppError(404, "booking not found");
+  }
+
+  if (booking.attendee_id !== userId) {
+    throw new AppError(403, "booking belongs to another user");
+  }
+
+  if (booking.date < new Date()) {
+    throw new AppError(400, "event already passed");
+  }
+
+  if (booking.status === "cancelled") {
+    throw new AppError(409, "already cancelled");
+  }
+
+  const eventResult = await bookingsRepository.getEventById(booking.event_id);
+  const event = eventResult.rows[0];
+
+  const updatedTicketsAvailable =
+    event.available_seats + booking.tickets_booked;
+
+  const updateBookingResult = await bookingsRepository.updateBookingStatus(
+    bookingId,
+    "cancelled",
+    updatedTicketsAvailable,
+  );
+
+  return updateBookingResult.rows[0];
+};
+
+export const bookingsService = { createBooking, getBookings, cancelBooking };

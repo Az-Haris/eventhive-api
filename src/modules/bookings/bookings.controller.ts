@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import sendResponse from "../../utils/sendResponse";
 import { bookingsService } from "./bookings.service";
+import { AppError } from "../../utils/AppError";
 
 const createBooking = async (req: Request, res: Response) => {
   const result = await bookingsService.createBooking(req.body, req.user?.id);
@@ -25,4 +26,22 @@ const getBookings = async (req: Request, res: Response) => {
   });
 };
 
-export const bookingsController = { createBooking, getBookings };
+const cancelBooking = async (req: Request, res: Response) => {
+  const bookingId = Number(req.params.id);
+  const userId = req.user?.id;
+
+  if (!Number.isInteger(bookingId) || bookingId <= 0) {
+    throw new AppError(400, "invalid id");
+  }
+
+  const result = await bookingsService.cancelBooking(bookingId, userId);
+
+  sendResponse(res, {
+    statusCode: 200,
+    success: true,
+    message: "Booking cancelled successfully",
+    data: result,
+  });
+};
+
+export const bookingsController = { createBooking, getBookings, cancelBooking };

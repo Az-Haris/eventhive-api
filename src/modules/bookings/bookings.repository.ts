@@ -54,9 +54,26 @@ const getEventsByIds = async (eventIds: number[]) => {
   return result;
 };
 
+const updateBookingStatus = async (
+  bookingId: number,
+  status: string,
+  updatedTicketsAvailable: number,
+) => {
+  const result = await pool.query(
+    "UPDATE bookings SET status = $1, updated_at = $2 WHERE id = $3 RETURNING *",
+    [status, new Date(), bookingId],
+  );
+  await pool.query(
+    "UPDATE events SET available_seats = $1, updated_at = $2 WHERE id = (SELECT event_id FROM bookings WHERE id = $3)",
+    [updatedTicketsAvailable, new Date(), bookingId],
+  );
+  return result;
+};
+
 export const bookingsRepository = {
   createBooking,
   getEventById,
   getBookingsByUserId,
   getEventsByIds,
+  updateBookingStatus,
 };
