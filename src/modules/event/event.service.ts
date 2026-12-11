@@ -50,6 +50,17 @@ const updateEvent = async (
     throw new AppError(403, "not the owner");
   }
 
+  if (payload.total_seats !== undefined) {
+    const ticketsSold = await eventRepository.getConfirmedTicketsSold(eventId);
+
+    if (payload.total_seats < ticketsSold) {
+      throw new AppError(400, "below tickets sold");
+    }
+    payload.available_seats = payload.total_seats - ticketsSold;
+  }
+
+  console.log(payload);
+
   const updatedEvent = { ...eventResult.rows[0], ...payload };
 
   const result = await eventRepository.updateEvent(eventId, updatedEvent);

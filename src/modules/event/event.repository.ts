@@ -63,6 +63,16 @@ const getOrganizerById = async (organizerId: number) => {
   return result.rows[0];
 };
 
+const getConfirmedTicketsSold = async (eventId: number) => {
+  const result = await pool.query(
+    `SELECT COALESCE(SUM(tickets_booked), 0) AS sold
+     FROM bookings
+     WHERE event_id = $1 AND status = 'confirmed'`,
+    [eventId],
+  );
+  return parseInt(result.rows[0].sold, 10);
+};
+
 const updateEvent = async (eventId: number, payload: Partial<IEvent>) => {
   const {
     title,
@@ -120,4 +130,5 @@ export const eventRepository = {
   getOrganizerById,
   updateEvent,
   deleteEvent,
+  getConfirmedTicketsSold,
 };

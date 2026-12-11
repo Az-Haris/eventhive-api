@@ -45,7 +45,6 @@ export const globalErrorHandler = (
       : [];
   } else if (err?.code === "22P02") {
     // invalid_text_representation (bad uuid / enum)
-    console.error("22P02:", err.message, err.where); // temporary
     statusCode = 400;
     message = "Invalid Input";
   } else if (err instanceof SyntaxError && "body" in err) {

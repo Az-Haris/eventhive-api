@@ -19,15 +19,21 @@ export const createEventSchema = z.object({
 
 export const updateEventSchema = z.object({
   body: z
-    .object({
-      title: z.string().trim().min(1, "title cannot be empty"),
-      description: z.string().trim().min(1, "description cannot be empty"),
-      category: z.string().trim().min(1, "category cannot be empty"),
-      date: z.iso.datetime({ offset: true }),
-      location: z.string().trim().min(1, "location cannot be empty"),
-      total_seats: z.number().int().positive(),
-      price: z.number().nonnegative(),
-    })
+    .object(
+      {
+        title: z.string().trim().min(1, "title cannot be empty"),
+        description: z.string().trim().min(1, "description cannot be empty"),
+        category: z.string().trim().min(1, "category cannot be empty"),
+        date: z.iso.datetime({ offset: true }),
+        location: z.string().trim().min(1, "location cannot be empty"),
+        total_seats: z.number().int().positive(),
+        price: z.number().nonnegative(),
+      },
+      {
+        error: (issue) =>
+          issue.input === undefined ? "empty body" : "invalid body",
+      },
+    )
     .partial()
     .refine((data) => Object.keys(data).length > 0, {
       message: "At least one updatable field is required",
