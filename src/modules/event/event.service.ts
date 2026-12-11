@@ -59,8 +59,6 @@ const updateEvent = async (
     payload.available_seats = payload.total_seats - ticketsSold;
   }
 
-  console.log(payload);
-
   const updatedEvent = { ...eventResult.rows[0], ...payload };
 
   const result = await eventRepository.updateEvent(eventId, updatedEvent);
@@ -79,6 +77,9 @@ const deleteEvent = async (eventId: number, organizerId: string) => {
     throw new AppError(403, "not the owner");
   }
 
+  if (eventResult.rows[0].available_seats !== eventResult.rows[0].total_seats) {
+    throw new AppError(400, "event has confirmed bookings");
+  }
   const result = await eventRepository.deleteEvent(eventId);
 
   if (result.rowCount === 0) {
