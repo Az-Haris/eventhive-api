@@ -2,11 +2,11 @@
 
 **Event & Ticket Booking Platform** — a scalable, modular backend for managing community events, seat-count ticket inventory, and role-based event organization.
 
-|                        |                                           |
-| ---------------------- | ----------------------------------------- |
-| 🔗 **Live API**        | https://eventhive-api-haris.vercel.app    |
-| 📦 **GitHub Repo**     | https://github.com/Az-Haris/eventhive-api |
-| 🎥 **Interview Video** | https://drive.google.com/...              |
+|                        |                                                                        |
+| ---------------------- | ---------------------------------------------------------------------- |
+| 🔗 **Live API**        | https://eventhive-api-haris.vercel.app                                 |
+| 📦 **GitHub Repo**     | https://github.com/Az-Haris/eventhive-api                              |
+| 🎥 **Interview Video** | https://drive.google.com/file/d/1EJ74nQ9fP2NRPx4BaL1GXOFdruS8l5ER/view |
 
 ---
 
@@ -717,8 +717,8 @@ Business-rule failures return a clear message (e.g. `"Insufficient available sea
 
 Questions answered:
 
-1. _(Question 1 title)_
-2. _(Question 2 title)_
+1. _JWT Authentication Flow_
+2. _Role-Based Authorization_
 
 ---
 
