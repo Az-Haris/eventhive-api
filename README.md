@@ -713,7 +713,7 @@ Business-rule failures return a clear message (e.g. `"Insufficient available sea
 
 ## 🎤 Technical Interview Video
 
-🎥 **Video link:** https://drive.google.com/... _(Anyone with the link)_
+🎥 **Video link:** https://drive.google.com/file/d/1EJ74nQ9fP2NRPx4BaL1GXOFdruS8l5ER/view?usp=sharing
 
 Questions answered:
 
